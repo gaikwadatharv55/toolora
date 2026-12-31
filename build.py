@@ -1,8 +1,13 @@
 import json, shutil, os, re, pathlib
+from urllib.parse import urlsplit
 
-SITE = os.getenv('SITE_URL', 'https://toolora.pages.dev')
+SITE = os.getenv('SITE_URL', 'https://toolora.pages.dev').rstrip('/')
+BASE_PATH = urlsplit(SITE).path.rstrip('/')
 EMAIL = os.getenv('CONTACT_EMAIL', '')
 TAG = 'Free Tools. Less Effort. More Productivity.'
+
+def site_path(path=''):
+    return f'{BASE_PATH}/{path.lstrip("/")}' if BASE_PATH else f'/{path.lstrip("/")}'
 
 TOOLS = '''Age Calculator|Find exact age in years, months and days.|Pick a birth date and an end date. Whole months are counted first, then the remaining days. Useful for checking age limits on forms.
 Percentage Calculator|Work out shares and percentage change.|Choose a question, then enter X and Y. Percentage change is (new − old) ÷ old × 100.
@@ -23,7 +28,7 @@ T = [[n.lower().replace(' ', '-'), n, a, b] for n, a, b in (l.split('|') for l i
 
 def cards(items):
     return '<div class="grid">' + ''.join(
-        f'<a class="card" href="/tools/{slug}/"><b>{name}</b><small>{desc}</small></a>'
+        f'<a class="card" href="{site_path(f"tools/{slug}/")}"><b>{name}</b><small>{desc}</small></a>'
         for slug, name, desc, instructions in items
     ) + '</div>'
 
@@ -45,10 +50,10 @@ for slug, name, description, instructions in T:
     P['tools/' + slug] = (
         f'{name}: Free Online Tool | Toolora',
         description,
-        f'<h1>{name}</h1><p>{description}</p><div class="tool" data-tool="{slug}"><noscript>Turn on JavaScript to use this tool.</noscript></div><h2>How it works</h2><p>{instructions}</p><p><a href="/tools/">See all tools</a></p>'
+        f'<h1>{name}</h1><p>{description}</p><div class="tool" data-tool="{slug}"><noscript>Turn on JavaScript to use this tool.</noscript></div><h2>How it works</h2><p>{instructions}</p><p><a href="{site_path("tools/")}">See all tools</a></p>'
     )
 
-nav = '<a href="/tools/">All tools</a><a href="/about/">About</a><a href="/contact/">Contact</a>'
+nav = f'<a href="{site_path("tools/")}">All tools</a><a href="{site_path("about/")}">About</a><a href="{site_path("contact/")}">Contact</a>'
 
 def page(title, description, body, path, css, js, extra=''):
     ld = {
@@ -61,7 +66,7 @@ def page(title, description, body, path, css, js, extra=''):
     if path.startswith('tools/'):
         ld.update(applicationCategory='UtilitiesApplication', operatingSystem='Any',
                   offers={'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'})
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{description}">{extra}<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&amp;display=swap" rel="stylesheet">{css}<script type="application/ld+json">{json.dumps(ld)}</script></head><body><header><nav class="w" aria-label="Main"><a class="logo" href="/">Toolora</a>{nav}<button id="theme" aria-label="Toggle dark mode">◐</button></nav></header><main class="w">{body}</main><footer><div class="w">Toolora. {TAG}<br><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms and Conditions</a></div></footer>{js}</body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{description}">{extra}<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&amp;display=swap" rel="stylesheet">{css}<script type="application/ld+json">{json.dumps(ld)}</script></head><body><header><nav class="w" aria-label="Main"><a class="logo" href="{site_path()}">Toolora</a>{nav}<button id="theme" aria-label="Toggle dark mode">◐</button></nav></header><main class="w">{body}</main><footer><div class="w">Toolora. {TAG}<br><a href="{site_path("privacy/")}">Privacy Policy</a> · <a href="{site_path("terms/")}">Terms and Conditions</a></div></footer>{js}</body></html>'''
 
 d = pathlib.Path('dist')
 shutil.rmtree(d, ignore_errors=True)
@@ -74,19 +79,19 @@ urls = []
 for key, (title, description, body) in P.items():
     path = key + '/' if key else ''
     urls.append(f'{SITE}/{path}')
-    js = ('<script src="/assets/qrcode.js"></script>' if 'qr-' in key else '') + '<script src="/assets/app.js"></script>'
+    js = (f'<script src="{site_path("assets/qrcode.js")}"></script>' if 'qr-' in key else '') + f'<script src="{site_path("assets/app.js")}"></script>'
     (d / path).mkdir(parents=True, exist_ok=True)
     (d / path / 'index.html').write_text(page(
         title, description, body, path,
-        '<link rel="stylesheet" href="/assets/style.css">',
+        f'<link rel="stylesheet" href="{site_path("assets/style.css")}">',
         js, f'<link rel="canonical" href="{SITE}/{path}">'
     ))
 
 (d / '404.html').write_text(page(
     'Page not found | Toolora', 'Page not found.',
-    '<h1>Page not found</h1><p><a href="/tools/">Browse all tools</a></p>',
-    '404', '<link rel="stylesheet" href="/assets/style.css">',
-    '<script src="/assets/app.js"></script>'
+    f'<h1>Page not found</h1><p><a href="{site_path("tools/")}">Browse all tools</a></p>',
+    '404', f'<link rel="stylesheet" href="{site_path("assets/style.css")}">',
+    f'<script src="{site_path("assets/app.js")}"></script>'
 ))
 (d / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

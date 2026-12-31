@@ -14,6 +14,10 @@ Preview locally: `python3 -m http.server -d dist`
 
 Test: `python3 test.py` (needs Playwright)
 
+## GitHub Pages
+
+The `Deploy Toolora to GitHub Pages` workflow builds and publishes the site on pushes to `main`. The project site is available at `https://gaikwadatharv55.github.io/toolora/`.
+
 ## Cloudflare Pages
 
 Direct upload: build, then upload the `dist` folder.
