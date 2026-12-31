@@ -1,0 +1,17 @@
+:root{--bg:#fff;--fg:#1d1233;--mut:#5f5675;--p:#4c1d95;--on:#fff;--soft:#f4f0fc;--line:#e2daf2}
+[data-theme=dark]{--bg:#150d26;--fg:#f1ecfb;--mut:#b4a9cc;--p:#b79cff;--on:#1a0b38;--soft:#211638;--line:#372a57;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+a{color:var(--p)}.w{max-width:1040px;margin:auto;padding:0 18px}
+header,footer{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0}
+nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding-block:12px}nav a{text-decoration:none}.logo{font-weight:800;font-size:1.4rem;margin-right:auto}
+h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.15;letter-spacing:-.02em;color:var(--p)}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%}
+input,select,textarea{width:100%}textarea{min-height:140px}button{cursor:pointer;width:auto}.b{background:var(--p);color:var(--on);border-color:var(--p)}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{display:block;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--soft);text-decoration:none;color:var(--fg);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--p)}.card b{display:block;color:var(--p)}.card small{color:var(--mut)}[hidden]{display:none!important}
+.tool{background:var(--soft);padding:20px;border-radius:18px}label{display:block;margin:10px 0 4px;font-weight:600}
+pre{white-space:pre-wrap;word-break:break-word;font:inherit;background:var(--bg);padding:14px;border-radius:10px;max-height:360px;overflow:auto}.err{color:#d02b4c;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}canvas,.tool img{max-width:100%}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
