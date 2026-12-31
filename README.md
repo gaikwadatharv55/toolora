@@ -1,5 +1,11 @@
 # Toolora
 
+Toolora – Free Tools. Less Effort. More Productivity.
+
+Toolora is an all-in-one collection of free online tools designed to make everyday tasks easier. From calculators and text utilities to image tools and productivity tools, Toolora helps users get things done quickly, easily, and without unnecessary complexity.
+
+**Simple. Fast. Free.**
+
 Static site, no backend or database.
 
 Build: `npm install`, then `SITE_URL=https://your-domain CONTACT_EMAIL=you@domain python3 build.py`
