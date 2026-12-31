@@ -14,15 +14,14 @@ Preview locally: `python3 -m http.server -d dist`
 
 Test: `python3 test.py` (needs Playwright)
 
-## GitHub Pages
-
-The `Deploy Toolora to GitHub Pages` workflow builds and publishes the site on pushes to `main`. The project site is available at `https://gaikwadatharv55.github.io/toolora/`.
-
 ## Cloudflare Pages
 
-Direct upload: build, then upload the `dist` folder.
+The `Deploy Toolora to Cloudflare Pages` workflow builds and publishes the site on pushes to `main` at `https://toolora.pages.dev/`. Add these repository Actions secrets before running it:
 
-Git: build command `npm install && python3 build.py`, output directory `dist`, set SITE_URL and CONTACT_EMAIL.
+- `CLOUDFLARE_API_TOKEN` — a Cloudflare API token with Pages Edit permission.
+- `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account ID containing the `toolora` Pages project.
+
+For manual deployment, run `npm ci`, then `SITE_URL=https://toolora.pages.dev python3 build.py`, and upload `dist` to Cloudflare Pages.
 
 ## Search Console
 
